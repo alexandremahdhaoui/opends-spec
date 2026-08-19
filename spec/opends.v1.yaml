@@ -1,0 +1,80 @@
+version: "1"
+name: opends
+language: rust
+
+binaries:
+  - name: opends
+    kind: cli
+    config:
+      - name: log_level
+        type: string
+        env: OPENDS_LOG_LEVEL
+        flag: log-level
+        default: "info"
+        doc: One of debug or info or warn or error. Anything else reads as info.
+
+      - name: config_dir
+        type: string
+        env: OPENDS_CONFIG_DIR
+        flag: config-dir
+        default: ""
+        doc: Where settings live. Empty means the per user application data directory.
+
+      - name: profile_dir
+        type: string
+        env: OPENDS_PROFILE_DIR
+        flag: profile-dir
+        default: ""
+        doc: Where mapping profiles live. Empty means a profiles folder under the config directory.
+
+      - name: profile
+        type: string
+        env: OPENDS_PROFILE
+        flag: profile
+        default: "default"
+        doc: Name of the profile to load at startup.
+
+      - name: poll_interval
+        type: duration
+        env: OPENDS_POLL_INTERVAL
+        flag: poll-interval
+        default: "4ms"
+        doc: How often each connected pad is read. 4ms is roughly 250Hz.
+
+      - name: exclusive
+        type: bool
+        env: OPENDS_EXCLUSIVE
+        flag: exclusive
+        default: "true"
+        doc: Open the pad so nothing else on the machine can see it. Stops double input.
+
+      - name: virtual_pad
+        type: bool
+        env: OPENDS_VIRTUAL_PAD
+        flag: virtual-pad
+        default: "true"
+        doc: Present an Xbox pad to games. Needs the opends-uhid driver. Absent driver is not an error.
+
+      - name: start_at_logon
+        type: bool
+        env: OPENDS_START_AT_LOGON
+        flag: start-at-logon
+        default: "false"
+        doc: Register a logon task. Off by default because starting at logon is persistence.
+
+  - name: opends-padcap
+    kind: cli
+    config:
+      - name: log_level
+        type: string
+        env: OPENDS_LOG_LEVEL
+        flag: log-level
+        default: "info"
+        doc: One of debug or info or warn or error.
+
+      - name: out_dir
+        type: string
+        env: OPENDS_PADCAP_OUT_DIR
+        flag: out-dir
+        default: "."
+        doc: Where captured report fixtures are written.

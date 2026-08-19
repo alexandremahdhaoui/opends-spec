@@ -1,0 +1,14 @@
+[package]
+name = "opends-spec"
+version = "0.1.0"
+edition = "2021"
+description = "Declarations. Config keys and the opends-uhid binary protocol."
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+
+[[bin]]
+name = "opends-protogen"
+path = "src/bin/opends-protogen.rs"

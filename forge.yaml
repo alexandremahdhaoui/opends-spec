@@ -22,7 +22,10 @@ build:
     engine: forge://generic-builder
     spec:
       command: cargo
-      args: ["fmt", "-p", "opends-spec"]
+      args:
+        - fmt
+        - -p
+        - opends-spec
 
   - name: generate-protocol-header
     src: ./src
@@ -43,19 +46,34 @@ test:
     runner: forge://generic-test-runner
     spec:
       command: cargo
-      args: ["clippy", "-p", "opends-spec", "--all-targets", "--", "-D", "warnings"]
+      args:
+        - clippy
+        - -p
+        - opends-spec
+        - --all-targets
+        - --
+        - -D
+        - warnings
 
   - name: format-check
     runner: forge://generic-test-runner
     spec:
       command: cargo
-      args: ["fmt", "-p", "opends-spec", "--", "--check"]
+      args:
+        - fmt
+        - -p
+        - opends-spec
+        - --
+        - --check
 
   - name: unit
     runner: forge://generic-test-runner
     spec:
       command: cargo
-      args: ["test", "-p", "opends-spec"]
+      args:
+        - test
+        - -p
+        - opends-spec
 
   - name: validate
     runner: forge://generic-test-runner
@@ -74,4 +92,5 @@ test:
     runner: forge://generic-test-runner
     spec:
       command: sh
-      args: ["hack/no-network-keys.sh"]
+      args:
+        - hack/no-network-keys.sh
